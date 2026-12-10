@@ -1,0 +1,117 @@
+.seccion {
+  position: relative;
+  z-index: 1;
+  background: var(--bn-gris-claro);
+  box-shadow: var(--bn-sombra);
+}
+
+.interior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(87px * var(--e)) 0 calc(102px * var(--e));
+}
+
+.zona {
+  position: relative;
+  margin-top: calc(33px * var(--e));
+}
+
+.marcaAgua {
+  position: absolute;
+  left: calc(451px * var(--e));
+  top: calc(25px * var(--e));
+  width: calc(768px * var(--e));
+  height: auto;
+  pointer-events: none;
+}
+
+.tarjetas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, calc(502px * var(--e)));
+  column-gap: calc(46px * var(--e));
+  row-gap: calc(37px * var(--e));
+}
+
+.tarjeta {
+  position: relative;
+  height: calc(290px * var(--e));
+  padding: calc(55px * var(--e)) calc(40px * var(--e)) 0 calc(94px * var(--e));
+  border-radius: calc(30px * var(--e));
+  background: var(--bn-blanco);
+  box-shadow: var(--bn-sombra);
+}
+
+.icono {
+  position: absolute;
+  left: calc(14px * var(--e));
+  top: calc(65px * var(--e));
+  width: calc(78px * var(--e));
+  height: calc(50px * var(--e));
+  object-fit: contain;
+}
+
+.titulo {
+  display: flex;
+  align-items: center;
+  min-height: calc(70px * var(--e));
+  font-size: calc(32px * var(--e));
+  line-height: calc(30px * var(--e));
+  font-weight: 400;
+}
+
+.texto {
+  margin-top: calc(17px * var(--e));
+  font-size: calc(20px * var(--e));
+  line-height: calc(24px * var(--e));
+  font-weight: 200;
+}
+
+@media (max-width: 900px) {
+  .interior {
+    padding: 56px 24px 64px;
+  }
+
+  .zona {
+    margin-top: 32px;
+    width: min(100%, 460px);
+  }
+
+  .marcaAgua {
+    left: 50%;
+    top: 30%;
+    width: 110%;
+    transform: translateX(-50%);
+  }
+
+  .tarjetas {
+    grid-template-columns: 1fr;
+    row-gap: 20px;
+  }
+
+  .tarjeta {
+    height: auto;
+    padding: 24px 22px 28px 82px;
+    border-radius: 24px;
+  }
+
+  .icono {
+    left: 14px;
+    top: 28px;
+    width: 54px;
+    height: 36px;
+  }
+
+  .titulo {
+    min-height: 44px;
+    font-size: 21px;
+    line-height: 1.25;
+  }
+
+  .texto {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+}

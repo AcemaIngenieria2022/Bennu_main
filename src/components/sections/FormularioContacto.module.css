@@ -1,0 +1,194 @@
+/* Medidas tomadas del frame "Login" del Figma (735 × 1025). --f escala el frame. */
+.seccion {
+  --f: calc(var(--e) * 1.15);
+  display: flex;
+  justify-content: center;
+  padding: calc(80px * var(--e)) 16px calc(110px * var(--e));
+  font-family: var(--font-raleway), var(--font-google-sans), sans-serif;
+}
+
+.tarjeta {
+  width: calc(735px * var(--f));
+  max-width: 100%;
+  padding: calc(30px * var(--f)) calc(45px * var(--f)) calc(80px * var(--f));
+  border-radius: calc(30px * var(--f));
+  background: var(--bn-form-fondo);
+  box-shadow: 0 calc(10px * var(--f)) calc(10px * var(--f)) rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.logo {
+  width: calc(139px * var(--f));
+  height: auto;
+}
+
+.panel {
+  width: 100%;
+  margin-top: calc(22px * var(--f));
+  padding: calc(50px * var(--f)) calc(37px * var(--f)) calc(40px * var(--f));
+  border-radius: calc(60px * var(--f));
+  background: var(--bn-form-panel);
+  color: #f2f2f2;
+}
+
+.titulo {
+  text-align: center;
+  font-size: calc(28px * var(--f));
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--bn-blanco);
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14px * var(--f));
+  margin-top: calc(18px * var(--f));
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: calc(8px * var(--f));
+}
+
+.etiqueta {
+  font-size: calc(22px * var(--f));
+  font-weight: 400;
+}
+
+.campo {
+  width: 100%;
+  height: calc(70px * var(--f));
+  padding: 0 calc(22px * var(--f));
+  border: 2px solid transparent;
+  border-radius: calc(12px * var(--f));
+  background: var(--bn-form-campo);
+  color: var(--bn-blanco);
+  font: inherit;
+  font-size: calc(19px * var(--f));
+  font-weight: 300;
+  outline: none;
+}
+
+textarea.campo {
+  height: calc(128px * var(--f));
+  padding-top: calc(18px * var(--f));
+  resize: vertical;
+}
+
+.campo::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.campo:focus-visible {
+  border-color: var(--bn-blanco);
+}
+
+.conError {
+  border-color: #ffd34d;
+}
+
+.error,
+.errorGeneral {
+  font-size: calc(15px * var(--f));
+  color: #ffe08a;
+}
+
+.errorGeneral {
+  text-align: center;
+}
+
+.boton {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(440px * var(--f));
+  max-width: 100%;
+  height: calc(61px * var(--f));
+  margin-top: calc(10px * var(--f));
+  border: 0;
+  border-radius: calc(14px * var(--f));
+  background: var(--bn-form-boton);
+  color: var(--bn-blanco);
+  font: inherit;
+  font-size: calc(22px * var(--f));
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  filter: brightness(1.1);
+}
+
+.boton:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.aviso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(24px * var(--f));
+  margin-top: calc(30px * var(--f));
+  text-align: center;
+  font-size: calc(20px * var(--f));
+}
+
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .seccion {
+    --f: 0.6;
+    padding: 32px 12px 48px;
+  }
+
+  .tarjeta {
+    padding: 20px 14px 28px;
+  }
+
+  .logo {
+    width: 96px;
+  }
+
+  .panel {
+    padding: 28px 18px 26px;
+    border-radius: 28px;
+  }
+
+  .titulo {
+    font-size: 22px;
+  }
+
+  .etiqueta {
+    font-size: 16px;
+  }
+
+  .campo {
+    height: 50px;
+    font-size: 16px;
+    padding: 0 14px;
+  }
+
+  textarea.campo {
+    height: 110px;
+    padding-top: 12px;
+  }
+
+  .boton {
+    height: 50px;
+    font-size: 17px;
+  }
+}

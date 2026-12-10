@@ -1,28 +1,27 @@
 import "./globals.css";
-import { Montserrat } from "next/font/google";
+import { Google_Sans_Flex } from "next/font/google";
+import { sitio } from "@/data/contenido";
 
-const montserrat = Montserrat({
+const googleSans = Google_Sans_Flex({
   subsets: ["latin"],
-  weight: ["400", "700", "800"],
-  variable: "--font-bennu",
+  weight: "variable",
+  variable: "--font-google-sans",
   display: "swap",
 });
 
 export const metadata = {
-  title: "Bennu Desarrollos",
-  description: "Sitio en construcción - Holding",
+  title: sitio.titulo,
+  description: sitio.descripcion,
   icons: {
-    icon: "/favicon.ico", 
+    icon: "/favicon.ico",
     apple: "/favicon.ico",
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="es" className={montserrat.variable}>
-      <body style={{ backgroundColor: '#f8fafc', margin: 0 }}>
-        {children}
-      </body>
+    <html lang="es" className={googleSans.variable}>
+      <body>{children}</body>
     </html>
   );
 }

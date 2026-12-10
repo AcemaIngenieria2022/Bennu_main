@@ -1,0 +1,68 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(16px * var(--e));
+  border-radius: calc(20px * var(--e));
+  color: var(--bn-blanco);
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.rojo {
+  width: calc(370px * var(--e));
+  height: calc(76px * var(--e));
+  font-size: calc(24px * var(--e));
+  background: var(--bn-rojo);
+}
+
+.rojo:hover,
+.rojo:focus-visible {
+  background: var(--bn-rojo-hover);
+}
+
+.naranja {
+  width: calc(380px * var(--e));
+  height: calc(89px * var(--e));
+  font-size: calc(26px * var(--e));
+  background: var(--bn-naranja);
+}
+
+.naranja:hover,
+.naranja:focus-visible {
+  background: var(--bn-naranja-hover);
+}
+
+.icono {
+  width: calc(40px * var(--e));
+  height: auto;
+}
+
+.flecha {
+  width: calc(33px * var(--e));
+  height: auto;
+}
+
+.rojo .flecha {
+  width: calc(21px * var(--e));
+}
+
+@media (max-width: 900px) {
+  .rojo,
+  .naranja {
+    width: min(100%, 340px);
+    height: 58px;
+    font-size: 18px;
+    border-radius: 16px;
+  }
+
+  .icono {
+    width: 30px;
+  }
+
+  .flecha,
+  .rojo .flecha {
+    width: 22px;
+  }
+}

@@ -1,0 +1,40 @@
+.bloque {
+  display: flex;
+  flex-direction: column;
+}
+
+.centro {
+  align-items: center;
+  text-align: center;
+}
+
+.izquierda {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.titulo {
+  font-size: calc(64px * var(--e));
+  line-height: calc(70px * var(--e));
+  font-weight: 600;
+}
+
+.subtitulo {
+  font-size: calc(32px * var(--e));
+  line-height: calc(70px * var(--e));
+  font-weight: 200;
+  margin-top: calc(-11px * var(--e));
+}
+
+@media (max-width: 900px) {
+  .titulo {
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.15;
+  }
+
+  .subtitulo {
+    font-size: clamp(17px, 4.5vw, 22px);
+    line-height: 1.35;
+    margin-top: 10px;
+  }
+}

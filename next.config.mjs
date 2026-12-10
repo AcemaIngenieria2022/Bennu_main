@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Sin output: 'export': la ruta /api/contact necesita un servidor Node.js.
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
