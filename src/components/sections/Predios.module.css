@@ -77,9 +77,12 @@
 }
 
 .boton:hover,
-.boton:focus-visible {
+.boton:focus-visible,
+.boton:active {
+  /* Estado "2" del componente en el Figma: rojo, texto blanco en negrita */
   background: var(--bn-rojo);
   color: var(--bn-blanco);
+  font-weight: 800;
 }
 
 .mapa {
