@@ -141,3 +141,14 @@ public/
 - **Capas con opacidad**: al exportar una capa decorativa (por ejemplo el tronco), Figma la exporta con su transparencia real; se usa tal cual sobre el fondo y se ve igual que en el diseño.
 - **Imágenes recortadas del PNG** traen encima lo que esté superpuesto (flechas, textos). Para fondos o decoraciones con texto encima, pedir la capa exportada sola.
 - **Carpeta `out/` versionada en `main`**: no subir cambios de `out/` desde la rama de trabajo hasta el despliegue.
+
+## 9. Lecciones del sitio BENNU (dic-2026)
+
+- **Repositorio claro en GitHub**: desde el inicio, un `README.md` en español con: estado de cada rama, tabla del plan de 4 pasos (✅/⏳), qué tiene el sitio sección por sección, cómo verlo en el PC (comandos de cmd) y en el celular, cómo editar `contenido.js`, cómo llenar `.env.local` y tabla de comandos. Se sube a `main` con un PR aparte (`docs/readme`) que solo agrega ese archivo, así la portada lo muestra sin publicar el sitio. Luego borrar esa rama.
+- **Descripción y topics del repositorio**: Claude no puede cambiarlos (la configuración del repositorio está bloqueada para él). Se ponen a mano en el engranaje ⚙ de "About".
+- **No mandar el proyecto en zip**: un zip no trae git y `git pull` falla. Siempre `git clone` + `git checkout desarrollo`.
+- **Ver en el celular con `npm run dev`**: Next.js 16 bloquea los scripts cuando se abre por la IP del PC y el menú hamburguesa no abre. En `next.config.mjs`: `allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"]`.
+- **Assets del Figma**: si `curl` a `www.figma.com` da 403 en la nube, permitir ese dominio en la red del entorno (Claude lo pide con una tarjeta de aprobación). Las URLs de `get_design_context` sirven 7 días.
+- **Revisar el prototipo**: `get_interaction_context` muestra los estados hover/clic (variantes "Boton 2", "Antioquia 2") y los enlaces. Una variante oculta se lee con `get_design_context` sobre su nodo (la captura sale de 1 × 1).
+- **Animaciones del Figma en CSS**: para varias capas con el mismo ciclo (8 s, ida y vuelta), generar un `@keyframes` por capa desde los datos de `contenido.js`. Carrusel: posición cíclica con JS, 1 s quieto y 1 s deslizando, sin transición para la tarjeta que da la vuelta.
+- **Comparar con el Figma**: captura a 1728 px forzando `--e: 1` y ponerla al lado del PNG del frame; la altura total debe coincidir.
