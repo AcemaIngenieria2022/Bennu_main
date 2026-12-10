@@ -1,0 +1,90 @@
+.seccion {
+  position: relative;
+  margin-top: calc(8px * var(--e));
+  background:
+    linear-gradient(to right, rgba(184, 126, 135, 0.5), rgba(184, 126, 135, 0) 30%),
+    linear-gradient(to left, rgba(184, 126, 135, 0.38), rgba(184, 126, 135, 0) 26%),
+    var(--bn-gris);
+  box-shadow: var(--bn-sombra);
+  overflow: hidden;
+}
+
+.interior {
+  position: relative;
+  height: calc(824px * var(--e));
+  padding: calc(65px * var(--e)) 0 0 calc(94px * var(--e));
+}
+
+.titulo h2 {
+  max-width: calc(862px * var(--e));
+}
+
+.carrusel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(331px * var(--e));
+  height: calc(250px * var(--e));
+  --paso: calc(596px * var(--e));
+}
+
+.tarjeta {
+  position: absolute;
+  top: calc(12.86px * var(--e));
+  left: calc(50% - 267.5px * var(--e) + 16px * var(--e));
+  width: calc(535px * var(--e));
+  height: calc(237px * var(--e));
+  border-radius: calc(20px * var(--e));
+  background: var(--bn-blanco);
+  box-shadow: var(--bn-sombra);
+  transform: translateX(calc(var(--pos) * var(--paso)));
+  transition: transform 1s linear;
+}
+
+.sinTransicion {
+  transition: none;
+}
+
+.logo {
+  position: absolute;
+  left: calc(40.25px * var(--e));
+  top: calc(-12.86px * var(--e));
+  width: calc(457px * var(--e));
+  height: calc(242px * var(--e));
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .interior {
+    height: auto;
+    padding: 56px 24px 0;
+  }
+
+  .titulo h2 {
+    max-width: 100%;
+  }
+
+  .carrusel {
+    position: relative;
+    top: auto;
+    height: 200px;
+    margin-top: 32px;
+    --paso: calc(min(78vw, 340px) + 20px);
+  }
+
+  .tarjeta {
+    top: 24px;
+    left: calc(50% - min(39vw, 170px));
+    width: min(78vw, 340px);
+    height: auto;
+    aspect-ratio: 535 / 237;
+    border-radius: 16px;
+  }
+
+  .logo {
+    left: 7.5%;
+    top: -5%;
+    width: 85%;
+    height: 102%;
+  }
+}

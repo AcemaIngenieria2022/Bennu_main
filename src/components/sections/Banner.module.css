@@ -1,0 +1,110 @@
+.banner {
+  position: relative;
+  height: max(calc(520px * var(--e)), calc(100cqi * 671 / 1728));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--bn-blanco);
+  text-align: center;
+}
+
+.fondo {
+  object-fit: cover;
+  object-position: center;
+  top: -1px !important;
+  height: calc(100% + 2px) !important;
+}
+
+.contenido {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 20px calc(10px * var(--e));
+}
+
+.titulo {
+  font-size: calc(64px * var(--e));
+  line-height: calc(70px * var(--e));
+  font-weight: 600;
+}
+
+.destacado {
+  display: inline-block;
+  margin-top: calc(-2px * var(--e));
+  padding: 0 calc(38px * var(--e));
+  min-width: calc(448px * var(--e));
+  height: calc(76px * var(--e));
+  line-height: calc(76px * var(--e));
+  border-radius: calc(20px * var(--e));
+  background: var(--bn-naranja);
+}
+
+.subtitulo {
+  font-size: calc(40px * var(--e));
+  line-height: calc(70px * var(--e));
+  font-weight: 300;
+}
+
+.botones {
+  display: flex;
+  gap: calc(216px * var(--e));
+  margin-top: calc(12px * var(--e));
+}
+
+.flecha {
+  position: absolute;
+  left: 50%;
+  bottom: calc(34px * var(--e));
+  transform: translateX(-50%) rotate(90deg);
+  width: calc(21px * var(--e));
+  padding: 4px;
+  box-sizing: content-box;
+}
+
+.flecha img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 900px) {
+  .banner {
+    height: auto;
+    min-height: min(640px, calc(100svh - var(--alto-barra)));
+    padding: 64px 0 80px;
+  }
+
+  .titulo {
+    font-size: clamp(26px, 7.2vw, 46px);
+    line-height: 1.2;
+  }
+
+  .destacado {
+    min-width: 0;
+    height: auto;
+    margin-top: 6px;
+    padding: 2px 18px 6px;
+    line-height: 1.2;
+    border-radius: 14px;
+  }
+
+  .subtitulo {
+    margin-top: 10px;
+    font-size: clamp(19px, 5vw, 26px);
+    line-height: 1.4;
+  }
+
+  .botones {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  .flecha {
+    width: 18px;
+    bottom: 22px;
+  }
+}
